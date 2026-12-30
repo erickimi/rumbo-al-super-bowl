@@ -106,7 +106,7 @@ background-image:radial-gradient(circle at 9px 12px,var(--c1) 6px,transparent 6.
 window.onerror=function(m,f,l){var a=document.getElementById('app');if(a&&!window.__juego){a.innerHTML='<p style="padding:24px;font-size:18px"></p>';a.firstChild.textContent='El juego no pudo abrir en este aparato. Manda una captura de esto: '+m+' (línea '+l+') '+navigator.userAgent}};
 </script>
 <script>
-{
+(function(){
 /* ---------- EQUIPOS ----------
 código, nombre, ciudad, estado, conferencia, división, color 1, color 2, familia de color, colores, qué significa, dato */
 const fromPairs=l=>l.reduce((o,p)=>{o[p[0]]=p[1];return o},{});
@@ -444,7 +444,7 @@ if('serviceWorker'in navigator&&/^(https:|http:\/\/localhost)/.test(location.ori
  navigator.serviceWorker.register('sw.js').then(()=>{note('Guardando el juego para usarlo sin internet…');return navigator.serviceWorker.ready}).then(async()=>{
   note(await caches.match('index.html')?'Listo: el juego ya funciona sin internet.'+how:'')}).catch(()=>note(''));
 }catch(e){}
-}
+})();
 </script>
 </body>
 </html>

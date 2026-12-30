@@ -1,5 +1,5 @@
 // Guarda el juego en el iPad para que abra sin internet.
-const CACHE = 'rumbo-sb-v6';
+const CACHE = 'rumbo-sb-v7';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 const TEAMS = 'BUF MIA NE NYJ BAL CIN CLE PIT HOU IND JAX TEN DEN KC LV LAC DAL NYG PHI WAS CHI DET GB MIN ATL CAR NO TB ARI LAR SF SEA'.split(' ');
 
