@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Rumbo al Super Bowl</title>
+<meta name="claude:search" content="Juego de preguntas en español para aprender fútbol americano: reglas, el balón, quarterbacks famosos, equipos de la NFL y ciudades de Estados Unidos. El jugador elige un equipo, avanza yardas al acertar y pasa por división, conferencia y Super Bowl. Trivia infantil con estadio, cascos y marcador.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Super Bowl">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#17130f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<style>
+:root{--ink:#17130f;--turf:#1f7a3f;--turf2:#258a49;--c1:#0076b6;--c2:#b0b7bc;--on:#fff;--ok:#137a3a;--no:#b3261e;
+--head:"Avenir Next Condensed","Bahnschrift","Arial Narrow",Impact,sans-serif}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{height:100%;-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100%;color-scheme:light;background:#fff;color:var(--ink);font:18px/1.45 "Avenir Next","Segoe UI",system-ui,sans-serif;overflow-x:clip;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+h1,h2,h3{font-family:var(--head);font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5.4vw,52px)}h2{font-size:clamp(26px,3.6vw,38px)}h3{font-size:20px}
+p{margin:0}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;min-height:44px}
+button:focus-visible{outline:4px solid #ffb612;outline-offset:2px}
+svg{display:block}
+.pad{padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.go{background:var(--c1);color:var(--on);font:800 24px/1.1 var(--head);padding:14px 30px;border-radius:10px;box-shadow:0 5px 0 rgba(0,0,0,.35)}
+.go:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.35)}
+.plain{text-decoration:underline;text-underline-offset:4px;padding:0 10px}
+
+/* estadio */
+.field{position:relative;overflow:hidden;background:var(--turf);height:clamp(210px,34vh,330px)}
+.stand{position:absolute;inset:0 0 58% 0;background-color:#2b2622;
+background-image:radial-gradient(circle at 9px 12px,var(--c1) 6px,transparent 6.5px),radial-gradient(circle at 29px 12px,#e9d3b8 6px,transparent 6.5px),radial-gradient(circle at 19px 28px,var(--c2) 6px,transparent 6.5px),radial-gradient(circle at 37px 28px,#8d5b3c 6px,transparent 6.5px);background-size:44px 36px}
+.wall{position:absolute;left:0;right:0;top:42%;height:9%;background:var(--c1);border-top:4px solid #fff}
+.grass{position:absolute;left:8%;right:8%;top:51%;bottom:0;background:repeating-linear-gradient(90deg,var(--turf) 0 10%,var(--turf2) 10% 20%)}
+.grass i{position:absolute;top:0;bottom:0;width:3px;margin-left:-1px;background:#fff;opacity:.85}
+.grass b{position:absolute;bottom:4px;transform:translateX(-50%);background:inherit;color:#fff;font:800 20px/1 var(--head)}
+.zone{position:absolute;top:51%;bottom:0;width:8%;border:3px solid #fff}
+.zone.l{left:0;background:var(--c1)}.zone.r{right:0;background:var(--r1,#444)}
+.post{position:absolute;right:1.2%;top:8%;height:58%;width:6%}
+.run{position:absolute;bottom:13%;height:min(62%,20vw);aspect-ratio:12/17;transform:translateX(-50%);transition:left .9s cubic-bezier(.3,.7,.3,1)}
+.run svg{width:100%;height:100%;overflow:visible}
+.run.hop{animation:hop .3s 3}@keyframes hop{50%{margin-bottom:12px}}
+
+/* inicio */
+.hero{position:relative}.hero .field{height:clamp(250px,40vh,400px)}
+.pick{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;background:var(--c1);color:var(--on);padding-top:18px;padding-bottom:18px}
+.pick .go{background:#fff;color:var(--ink)}
+.confs{display:grid;grid-template-columns:1fr 1fr;gap:28px;padding-top:24px;padding-bottom:40px}
+.confs h2{margin-bottom:6px}
+.div{display:grid;grid-template-columns:64px repeat(4,minmax(0,1fr));align-items:center;border-top:2px solid var(--ink);padding:6px 0}
+.div>span{font:700 18px/1 var(--head)}
+.tm{padding:6px 2px;border-radius:10px;text-align:center;font:700 15px/1.1 var(--head)}
+.tm svg{width:min(100%,70px);margin:0 auto 4px}
+.tm[aria-pressed=true]{background:var(--c1);color:var(--on)}
+
+/* partido */
+.board{display:grid;grid-template-columns:1fr auto 1fr auto;gap:14px;align-items:center;background:var(--ink);color:#fff;padding-top:max(8px,env(safe-area-inset-top,0px));padding-bottom:8px}
+.side{display:flex;align-items:center;gap:12px;font:800 clamp(17px,2.6vw,26px)/1 var(--head)}
+.side svg{width:54px;flex:none}.side.op{flex-direction:row-reverse}
+.side strong{font-size:clamp(36px,6vw,54px);font-variant-numeric:tabular-nums;margin-left:auto}.side.op strong{margin:0 auto 0 0}
+.clock{text-align:center;font:700 17px/1.2 var(--head)}
+.snd{width:44px;padding:9px}
+.quiz{max-width:1100px;margin:0 auto;padding-top:18px;padding-bottom:max(20px,env(safe-area-inset-bottom,0px))}
+.tag{font-weight:600;font-size:16px;color:#5a514a}
+.ask{display:flex;gap:18px;align-items:center;min-height:86px}.ask svg,.ask img{width:110px;flex:none}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.opt{display:grid;grid-template-columns:54px 1fr;align-items:center;text-align:left;font-weight:600;font-size:20px;line-height:1.2;min-height:68px;border:3px solid var(--ink);border-radius:12px;overflow:hidden;background:#fff;padding:0}
+.opt b{align-self:stretch;display:grid;place-items:center;background:var(--c1);color:var(--on);font:800 26px/1 var(--head)}
+.opt span{padding:8px 14px}
+.opt:disabled{cursor:default}.opt.dim{opacity:.45}
+.opt.ok{background:var(--ok);border-color:var(--ok);color:#fff}.opt.ok b{background:#fff;color:var(--ok)}
+.opt.no{background:var(--no);border-color:var(--no);color:#fff}.opt.no b{background:#fff;color:var(--no)}
+.say{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;margin-top:16px;min-height:92px}
+.say h3{font-size:24px}
+
+.net{background:var(--ink);color:#fff;font-size:16px;padding-top:14px;padding-bottom:max(14px,env(safe-area-inset-bottom,0px))}
+.net:empty{display:none}
+
+/* camino y final */
+.top{background:var(--c1);color:var(--on);padding-top:max(26px,env(safe-area-inset-top,0px));padding-bottom:26px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center}
+.top svg{width:clamp(90px,15vw,150px)}
+.path{list-style:none;margin:0;padding-top:14px;padding-bottom:14px;background:var(--turf);color:#fff}
+.path li{display:grid;grid-template-columns:74px 1fr auto;gap:16px;align-items:center;padding:9px 0;border-bottom:3px solid rgba(255,255,255,.75);font-size:17px}
+.path li:last-child{border:0}.path svg{width:66px}.path .wait{opacity:.62}
+.path em{font:800 22px/1 var(--head);font-style:normal}
+.foot{display:flex;flex-wrap:wrap;gap:14px;align-items:center;padding-top:22px;padding-bottom:36px}
+.end{min-height:100vh;min-height:100dvh;background:var(--c1);color:var(--on);display:grid;place-content:center;justify-items:center;text-align:center;gap:20px;padding-top:40px;padding-bottom:40px}
+.end svg.big{width:min(46vw,300px)}.end .go{background:#fff;color:var(--ink)}
+.end .score{font:800 clamp(52px,10vw,92px)/1 var(--head)}
+.conf{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:9}
+.conf i{position:absolute;top:-20px;width:11px;height:18px;animation:fall 2.8s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media(max-width:760px){.confs{grid-template-columns:1fr}}
+@media(max-width:560px){.opts{grid-template-columns:1fr;gap:9px}.opt{min-height:54px;font-size:18px}.side svg{display:none}.board{gap:8px}.say,.pick{grid-template-columns:1fr}.field{height:200px}.div{grid-template-columns:48px repeat(4,minmax(0,1fr))}.tm{font-size:13px}.grass b{font-size:14px}}
+@media(max-height:500px) and (orientation:landscape){.board{padding-top:3px;padding-bottom:3px}.side svg{width:36px}.side strong{font-size:32px}.clock{font-size:14px}.board~.field{height:92px}.quiz{padding-top:6px;padding-bottom:8px}.tag{display:none}.ask{min-height:40px}.ask svg{width:32px!important}.ask img{width:52px}.quiz h2{font-size:23px}.opts{gap:7px;margin-top:4px}.opt{min-height:46px;font-size:17px}.say{margin-top:6px;min-height:60px;font-size:15px;line-height:1.25}.say h3{font-size:18px}.quiz .go{font-size:20px;padding:10px 22px}.grass b{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.conf{display:none}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+{
+/* ---------- EQUIPOS ----------
+código, nombre, ciudad, estado, conferencia, división, color 1, color 2, familia de color, colores, qué significa, dato */
+const T=[
+['BUF','Bills','Buffalo','Nueva York','AFC','Este','#00338d','#c60c30','B','azul y rojo','','Su nombre recuerda a Buffalo Bill, un famoso personaje del Viejo Oeste.'],
+['MIA','Dolphins','Miami','Florida','AFC','Este','#008e97','#fc4c02','T','aguamarina y naranja','Delfines','Su estadio está en Miami Gardens, muy cerca de Miami.'],
+['NE','Patriots','Boston','Massachusetts','AFC','Este','#002244','#c60c30','BR','azul marino, rojo y plata','Patriotas','Se llaman New England Patriots y juegan en Foxborough, cerca de Boston.'],
+['NYJ','Jets','Nueva York','Nueva York','AFC','Este','#125740','#ffffff','G','verde y blanco','Aviones a reacción','Aunque son de Nueva York, su estadio está al lado, en Nueva Jersey.'],
+['BAL','Ravens','Baltimore','Maryland','AFC','Norte','#241773','#9e7c0c','P','morado, negro y dorado','Cuervos','El nombre viene de «El cuervo», un poema de Edgar Allan Poe.'],
+['CIN','Bengals','Cincinnati','Ohio','AFC','Norte','#fb4f14','#111111','OK','naranja y negro','Tigres de Bengala','Sus cascos tienen rayas de tigre.'],
+['CLE','Browns','Cleveland','Ohio','AFC','Norte','#311d00','#ff3c00','O','café y naranja','','Llevan el nombre de su primer entrenador, Paul Brown.'],
+['PIT','Steelers','Pittsburgh','Pennsylvania','AFC','Norte','#101820','#ffb612','K','negro y amarillo','Trabajadores del acero','A Pittsburgh le dicen «la ciudad del acero».'],
+['HOU','Texans','Houston','Texas','AFC','Sur','#03202f','#a71930','BR','azul marino y rojo','Texanos','Su logo es una cabeza de toro con los colores de Texas.'],
+['IND','Colts','Indianápolis','Indiana','AFC','Sur','#002c5f','#ffffff','B','azul y blanco','Potros','Su logo es una herradura.'],
+['JAX','Jaguars','Jacksonville','Florida','AFC','Sur','#006778','#d7a22a','T','verde azulado, negro y dorado','Jaguares','Florida tiene tres equipos: Jaguars, Dolphins y Buccaneers.'],
+['TEN','Titans','Nashville','Tennessee','AFC','Sur','#4b92db','#0c2340','B','azul claro y azul marino','Titanes','Nashville también es famosa por su música country.'],
+['DEN','Broncos','Denver','Colorado','AFC','Oeste','#fb4f14','#002244','OB','naranja y azul marino','Caballos salvajes','A Denver le dicen «la ciudad a una milla de altura».'],
+['KC','Chiefs','Kansas City','Missouri','AFC','Oeste','#e31837','#ffb81c','R','rojo y dorado','Jefes','¡Ojo! Los Chiefs juegan en el estado de Missouri, no en Kansas.'],
+['LV','Raiders','Las Vegas','Nevada','AFC','Oeste','#101010','#a5acaf','K','negro y plata','Saqueadores','Antes jugaban en Oakland, California. Se mudaron en 2020.'],
+['LAC','Chargers','Los Ángeles','California','AFC','Oeste','#0080c6','#ffc20e','B','celeste y amarillo','','Llevan rayos en el casco y comparten estadio con los Rams.'],
+['DAL','Cowboys','Dallas','Texas','NFC','Este','#041e42','#869397','B','azul marino y plata','Vaqueros','Su logo es una estrella. El estadio está en Arlington, cerca de Dallas.'],
+['NYG','Giants','Nueva York','Nueva York','NFC','Este','#0b2265','#a71930','BR','azul y rojo','Gigantes','Comparten estadio con los Jets, en Nueva Jersey.'],
+['PHI','Eagles','Filadelfia','Pennsylvania','NFC','Este','#004c54','#a5acaf','G','verde oscuro y plata','Águilas','Sus cascos tienen alas de águila.'],
+['WAS','Commanders','Washington D. C.','','NFC','Este','#5a1414','#ffb612','R','vino y dorado','Comandantes','Washington D. C. es la capital de Estados Unidos.'],
+['CHI','Bears','Chicago','Illinois','NFC','Norte','#0b162a','#c83803','OB','azul marino y naranja','Osos','Su estadio, Soldier Field, abrió en 1924.'],
+['DET','Lions','Detroit','Michigan','NFC','Norte','#0076b6','#b0b7bc','B','azul y plata','Leones','Siempre juegan en casa el Día de Acción de Gracias.'],
+['GB','Packers','Green Bay','Wisconsin','NFC','Norte','#203731','#ffb612','G','verde y amarillo','Empacadores','Green Bay es la ciudad más pequeña con equipo de la NFL.'],
+['MIN','Vikings','Minneapolis','Minnesota','NFC','Norte','#4f2683','#ffc62f','P','morado y dorado','Vikingos','Sus cascos tienen cuernos de vikingo.'],
+['ATL','Falcons','Atlanta','Georgia','NFC','Sur','#a71930','#111111','RK','rojo y negro','Halcones','Si miras bien, su halcón tiene forma de letra F.'],
+['CAR','Panthers','Charlotte','Carolina del Norte','NFC','Sur','#0085ca','#101820','BK','celeste y negro','Panteras','Se llaman Carolina Panthers y representan a las dos Carolinas.'],
+['NO','Saints','Nueva Orleans','Luisiana','NFC','Sur','#101820','#d3bc8d','K','negro y dorado','Santos','Su logo es una flor de lis.'],
+['TB','Buccaneers','Tampa','Florida','NFC','Sur','#d50a0a','#5a5350','R','rojo y gris peltre','Bucaneros (piratas)','¡Su estadio tiene un barco pirata con cañones!'],
+['ARI','Cardinals','Phoenix','Arizona','NFC','Oeste','#97233f','#ffb612','R','rojo y blanco','Cardenales (pájaros rojos)','Se llaman Arizona Cardinals y juegan en Glendale, junto a Phoenix.'],
+['LAR','Rams','Los Ángeles','California','NFC','Oeste','#003594','#ffa300','B','azul y amarillo','Carneros','Sus cascos tienen cuernos de carnero.'],
+['SF','49ers','San Francisco','California','NFC','Oeste','#aa0000','#d3bc8d','R','rojo y dorado','Buscadores de oro','El nombre recuerda a quienes llegaron en 1849 a buscar oro.'],
+['SEA','Seahawks','Seattle','Washington','NFC','Oeste','#002244','#69be28','B','azul marino y verde','Halcones marinos','¡Ojo! Seattle está en el estado de Washington, lejos de la capital.'],
+].map(a=>Object.fromEntries('id,name,city,state,conf,div,c1,c2,fam,cols,mean,fact'.split(',').map((k,i)=>[k,a[i]])));
+const by=Object.fromEntries(T.map(t=>[t.id,t]));
+
+/* ---------- PREGUNTAS ESCRITAS A MANO ----------
+nivel (1 fácil, 3 difícil), pregunta, respuesta correcta, tres incorrectas, explicación.
+Para agregar una, copia una línea y cambia el texto. */
+const REGLAS=[
+[1,'¿Cuántos puntos vale un touchdown?','6 puntos',['3 puntos','7 puntos','10 puntos'],'El touchdown vale 6. Después el equipo puede intentar sumar 1 o 2 puntos más.'],
+[1,'¿Cuántos puntos vale un gol de campo?','3 puntos',['1 punto','2 puntos','6 puntos'],'Se patea el balón entre los postes y suma 3.'],
+[1,'Después de un touchdown, ¿cuánto vale patear el balón entre los postes?','1 punto',['2 puntos','3 puntos','6 puntos'],'Se llama punto extra.'],
+[1,'¿Cuándo se puede intentar una conversión de 2 puntos?','Justo después de anotar un touchdown',['En cualquier momento','Después de un gol de campo','Solo al empezar el partido'],'Después del touchdown el equipo elige: patear por 1 punto o jugar por 2.'],
+[2,'¿Cómo se consigue la conversión de 2 puntos?','Llevando el balón a la zona de anotación',['Pateando muy fuerte','Derribando al quarterback','Ganando el sorteo'],'Es una sola jugada: hay que entrar corriendo o con un pase.'],
+[3,'¿Desde qué yarda se juega la conversión de 2 puntos?','La yarda 2',['La yarda 10','La yarda 20','La yarda 50'],'Está muy cerca, pero la defensa sabe lo que viene.'],
+[2,'¿Cuántos puntos vale un safety?','2 puntos',['1 punto','3 puntos','6 puntos'],'La defensa lo logra al derribar al rival con el balón en su propia zona de anotación.'],
+[2,'Un equipo anota touchdown y logra la conversión de 2. ¿Cuántos puntos suma?','8 puntos',['6 puntos','7 puntos','9 puntos'],'6 del touchdown más 2 de la conversión.'],
+[1,'¿Cuántos intentos tiene un equipo para avanzar 10 yardas?','4 intentos',['2 intentos','3 intentos','10 intentos'],'Cada intento se llama «down».'],
+[1,'¿Cuántas yardas hay que avanzar para conseguir un primer down?','10 yardas',['5 yardas','20 yardas','50 yardas'],'Al avanzar 10 yardas, el equipo recibe 4 intentos nuevos.'],
+[1,'¿Cuántos jugadores tiene cada equipo en el campo?','11 jugadores',['5 jugadores','9 jugadores','15 jugadores'],'Son 11 contra 11, igual que en el fútbol.'],
+[1,'¿Cuántos cuartos tiene un partido?','4 cuartos',['2 cuartos','3 cuartos','6 cuartos'],'En la NFL cada cuarto dura 15 minutos de juego.'],
+[2,'¿Cuánto dura cada cuarto en la NFL?','15 minutos',['10 minutos','20 minutos','45 minutos'],'El reloj se detiene a menudo, por eso un partido dura unas 3 horas.'],
+[1,'¿Quién lanza casi todos los pases?','El quarterback',['El pateador','El árbitro','El entrenador'],'El quarterback, o mariscal de campo, dirige el ataque.'],
+[1,'¿Qué lanza el árbitro cuando hay una falta?','Un pañuelo amarillo',['Una tarjeta roja','Un balón','Una moneda'],'Le dicen «flag». Las faltas casi siempre cuestan yardas.'],
+[2,'¿Qué es una intercepción?','Cuando la defensa atrapa un pase del rival',['Cuando el balón sale del campo','Cuando se acaba el tiempo','Cuando el pateador falla'],'¡El balón cambia de equipo!'],
+[2,'¿Qué es un «sack»?','Derribar al quarterback antes de que lance',['Un pase muy largo','Un gol de campo','Una pausa del partido'],'Se derriba detrás de la línea donde empezó la jugada, y el ataque pierde yardas.'],
+[2,'¿Qué es un «fumble»?','Cuando el jugador que lleva el balón lo suelta',['Cuando hay empate','Un pase completo','Un tipo de casco'],'Cualquiera de los dos equipos puede recuperarlo.'],
+[2,'¿Qué hace un equipo cuando despeja, o hace un «punt»?','Patea el balón lejos para entregarlo',['Pide tiempo','Intenta 2 puntos','Cambia de quarterback'],'Se usa en el cuarto intento, para que el rival empiece más lejos.'],
+[1,'¿Cuánto mide el campo entre las dos líneas de gol?','100 yardas',['50 yardas','75 yardas','200 yardas'],'Son unos 91 metros. Cada zona de anotación agrega 10 yardas.'],
+[1,'¿Dónde hay que llegar con el balón para anotar un touchdown?','A la zona de anotación',['A la mitad del campo','A la banca','Al círculo central'],'En inglés se llama «end zone».'],
+[2,'¿Qué es la «red zone» o zona roja?','Las últimas 20 yardas antes de anotar',['La zona de los fans','La mitad del campo','El vestuario'],'Cuando el ataque llega ahí, está muy cerca de los puntos.'],
+[2,'¿Quién entrega el balón al quarterback para empezar la jugada?','El centro',['El pateador','El safety','El corredor'],'El centro lo pasa entre sus piernas. A eso se le llama «snap».'],
+[2,'¿Qué hace un receptor abierto («wide receiver»)?','Corre y atrapa pases',['Patea goles de campo','Dirige a los árbitros','Protege los postes'],'Suelen ser de los jugadores más rápidos.'],
+[2,'¿Cuántos tiempos fuera tiene cada equipo por mitad?','3',['1','5','10'],'Usarlos bien al final puede ganar un partido.'],
+[3,'¿Cuántas yardas cuesta una salida en falso del ataque?','5 yardas',['1 yarda','15 yardas','20 yardas'],'Pasa cuando un atacante se mueve antes de tiempo.'],
+[3,'¿Cuántas yardas cuesta sujetar («holding») cuando lo hace el ataque?','10 yardas',['2 yardas','20 yardas','30 yardas'],'No se vale agarrar al rival para frenarlo.'],
+[3,'¿Qué lanza el entrenador para pedir que revisen una jugada?','Un pañuelo rojo',['Un pañuelo amarillo','Su gorra','Un silbato'],'Los árbitros miran la repetición y deciden.'],
+[3,'¿Qué es un «pick six»?','Una intercepción que termina en touchdown',['Seis pases seguidos','Una falta de 6 yardas','Un gol de campo largo'],'«Pick» es intercepción y «six» son los 6 puntos.'],
+[3,'¿Qué es un «Hail Mary»?','Un pase larguísimo y desesperado',['Una jugada de saludo','Una falta grave','Una patada corta'],'Casi siempre se lanza en los últimos segundos.'],
+[3,'Para que un pase valga en la NFL, ¿qué debe tocar el receptor dentro del campo?','Los dos pies',['Un solo pie','Una mano','La línea'],'También vale otra parte del cuerpo, como una rodilla o un codo.'],
+[1,'¿Cómo se decide quién elige primero al empezar el partido?','Lanzando una moneda',['Con una carrera','Con piedra, papel o tijera','Por edad'],'Los capitanes van al centro del campo para el sorteo.'],
+];
+const BALON=[
+[1,'¿Qué forma tiene el balón de fútbol americano?','Ovalada, con dos puntas',['Redonda','Cuadrada','Plana como un disco'],'Las puntas le ayudan a cortar el aire cuando gira.'],
+[1,'¿Para qué sirven las costuras blancas del balón?','Para agarrarlo mejor',['Para que pese más','Para que brille','Para contar puntos'],'El quarterback pone los dedos ahí para lanzar con giro.'],
+[1,'¿De qué color es el balón de la NFL?','Café',['Blanco','Amarillo','Negro'],'Es café por el cuero, con costuras blancas.'],
+[2,'¿De qué material está hecho el balón oficial de la NFL?','Cuero de vaca',['Plástico','Piel de cerdo','Madera'],'Le dicen «pigskin», piel de cerdo, ¡pero es cuero de vaca!'],
+[2,'¿Qué apodo en inglés tiene el balón?','Pigskin',['Hot dog','Banana','Rocket'],'Significa «piel de cerdo», aunque hoy se hace con cuero de vaca.'],
+[2,'¿Qué marca fabrica los balones de la NFL?','Wilson',['Spalding','Lego','Rawlings'],'Wilson los fabrica desde 1941.'],
+[2,'Un buen pase gira en el aire. ¿Cómo se llama ese giro?','Espiral',['Remolino','Trompo','Rebote'],'El giro mantiene el balón estable y lo hace llegar más lejos.'],
+[2,'¿Cuánto mide de punta a punta el balón, más o menos?','28 centímetros',['10 centímetros','50 centímetros','1 metro'],'Casi como una regla escolar de 30 centímetros.'],
+[2,'¿Cuánto pesa el balón, más o menos?','400 gramos',['50 gramos','2 kilos','5 kilos'],'Pesa parecido a un balón de fútbol.'],
+[3,'¿Cuántos paneles de cuero forman el balón?','4',['2','8','32'],'Se cosen al revés y luego se les da la vuelta.'],
+[3,'¿Cómo se llama el balón oficial de la NFL?','The Duke',['The King','The Rocket','The Champ'],'Es por Wellington Mara, de los Giants, a quien apodaban «The Duke».'],
+[3,'¿En qué estado se fabrican los balones de la NFL?','Ohio',['Alaska','Hawái','Florida'],'Se hacen en un pueblo llamado Ada.'],
+];
+const LIGA=[
+[1,'¿Cuántos equipos hay en la NFL?','32 equipos',['16 equipos','20 equipos','50 equipos'],'16 en la AFC y 16 en la NFC.'],
+[1,'¿Cómo se llama la gran final de la NFL?','Super Bowl',['Serie Mundial','Copa del Mundo','Final Four'],'Juegan el campeón de la AFC contra el de la NFC.'],
+[2,'¿Cómo se llama el trofeo del Super Bowl?','Vince Lombardi',['Copa Stanley','Balón de Oro','Heisman'],'Lombardi fue el entrenador de los Packers que ganó los dos primeros.'],
+[2,'¿Cómo se llaman las dos conferencias de la NFL?','AFC y NFC',['Norte y Sur','NBA y MLB','Roja y Azul'],'Cada una tiene 16 equipos.'],
+[2,'¿Cuántas divisiones hay en la NFL?','8 divisiones',['2 divisiones','4 divisiones','16 divisiones'],'Son 4 en cada conferencia: Este, Norte, Sur y Oeste.'],
+[2,'¿Cuántos equipos hay en cada división?','4 equipos',['2 equipos','8 equipos','10 equipos'],'Son rivales: se enfrentan dos veces por temporada.'],
+[2,'¿En qué mes se juega ahora el Super Bowl?','Febrero',['Julio','Mayo','Septiembre'],'Se juega en domingo y lo ven millones de personas.'],
+[3,'¿Qué equipo ganó el primer Super Bowl?','Packers',['Cowboys','Jets','Bears'],'Le ganaron a los Chiefs en enero de 1967.'],
+[3,'¿Cuál de estos equipos ha ganado 6 Super Bowls?','Steelers',['Bills','Vikings','Lions'],'Los Patriots también tienen 6.'],
+[2,'¿Qué recibe cada jugador que gana el Super Bowl?','Un anillo',['Una corona','Una capa','Un auto'],'¡Es un anillo enorme lleno de diamantes!'],
+];
+
+/* ---------- QUARTERBACKS ACTUALES MUY FAMOSOS ----------
+Equipos revisados el 29 de diciembre de 2026. Si uno cambia de equipo, cambia aquí su código.
+código de equipo, nombre, nivel, dato */
+const JUG=[
+['LAR','Matthew Stafford',1,'Ganó el Super Bowl con los Rams. Antes jugó en los Lions.'],
+['KC','Patrick Mahomes',1,'Ha ganado tres Super Bowls con los Chiefs.'],
+['BUF','Josh Allen',1,'También es muy bueno corriendo para anotar.'],
+['BAL','Lamar Jackson',1,'Es uno de los quarterbacks más rápidos de la historia.'],
+['CIN','Joe Burrow',1,'Ganó el campeonato universitario con LSU, en Luisiana.'],
+['PHI','Jalen Hurts',1,'Fue el jugador más valioso del Super Bowl de febrero de 2025.'],
+['DAL','Dak Prescott',1,'Lleva el número 4 de los Cowboys.'],
+['DET','Jared Goff',2,'Antes jugó en los Rams. ¡Lo cambiaron por Matthew Stafford!'],
+['LAC','Justin Herbert',2,'Es de Oregon y también jugó en la universidad de ese estado.'],
+['CHI','Caleb Williams',2,'Fue el primer elegido del Draft de 2024.'],
+];
+/* Preguntas del equipo favorito: salen más seguido cuando juega con ese equipo */
+const PROPIAS={LAR:[
+[1,'¿Qué llevan dibujado los cascos de los Rams?','Cuernos de carnero',['Alas de águila','Rayas de tigre','Una estrella'],'«Rams» significa carneros.'],
+[2,'¿Cómo se llama el entrenador de los Rams?','Sean McVay',['Andy Reid','Vince Lombardi','John Harbaugh'],'Tenía solo 30 años cuando empezó a dirigir a los Rams en 2017.'],
+[2,'¿Cómo se llama el estadio de los Rams?','SoFi Stadium',['Lambeau Field','Soldier Field','Arrowhead Stadium'],'Está en Inglewood, junto a Los Ángeles.'],
+[2,'¿Con qué equipo comparten estadio los Rams?','Chargers',['49ers','Raiders','Seahawks'],'¡Dos equipos de Los Ángeles y un solo estadio!'],
+[3,'¿A qué equipo le ganaron los Rams el Super Bowl de febrero de 2022?','Bengals',['Patriots','Chiefs','Bills'],'Ganaron 23 a 20, ¡y en su propio estadio!'],
+[3,'¿En qué ciudad jugaban los Rams antes de volver a Los Ángeles en 2016?','San Luis',['Dallas','Chicago','Miami'],'San Luis está en el estado de Missouri.'],
+]};
+
+/* ---------- utilidades ---------- */
+const $=s=>document.querySelector(s),app=$('#app');
+const rnd=n=>Math.floor(Math.random()*n),one=a=>a[rnd(a.length)];
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const uniq=a=>[...new Set(a)];
+const lum=h=>{const n=parseInt(h.slice(1),16);return((n>>16)*.3+((n>>8)&255)*.59+(n&255)*.11)};
+const on=h=>lum(h)>150?'#17130f':'#fff';
+const divName=t=>t.conf+' '+t.div;
+
+/* ---------- banco: cada entrada crea su pregunta con alternativas al azar ---------- */
+const BANK=[];
+const add=(id,cat,lvl,make)=>BANK.push({id,cat,lvl,make});
+const load=(list,cat,pre)=>list.forEach(([l,q,a,w,x],i)=>add(pre+i,cat,l,()=>({q,a,w,x})));
+load(REGLAS,'reglas','r');load(BALON,'balon','b');load(LIGA,'equipos','l');
+T.forEach(t=>{
+ const others=T.filter(o=>o!==t);
+ add('ciudad:'+t.id,'ciudades',1,()=>({q:`¿De qué ciudad son los ${t.name}?`,a:t.city,w:mix(uniq(others.map(o=>o.city).filter(c=>c!==t.city))).slice(0,3),x:t.fact}));
+ add('equipo:'+t.id,'ciudades',1,()=>({q:`¿Qué equipo es de ${t.city}?`,a:t.name,w:mix(others.filter(o=>o.city!==t.city)).slice(0,3).map(o=>o.name),x:t.fact}));
+ if(t.mean)add('nombre:'+t.id,'equipos',1,()=>({q:`¿Qué significa «${t.name}» en español?`,a:t.mean,w:mix(others.filter(o=>o.mean)).slice(0,3).map(o=>o.mean),x:t.fact}));
+ add('color:'+t.id,'equipos',2,()=>({q:'¿Qué equipo usa estos colores?',pic:t.id,a:t.name,w:mix(others.filter(o=>![...o.fam].some(f=>t.fam.includes(f)))).slice(0,3).map(o=>o.name),x:`Los ${t.name} visten de ${t.cols}.`}));
+ add('logo:'+t.id,'equipos',1,()=>logos[t.id]&&({q:'¿De qué equipo es este logo?',logo:t.id,a:t.name,w:mix(others).slice(0,3).map(o=>o.name),x:t.fact}));
+ add('division:'+t.id,'equipos',3,()=>({q:`¿En qué división juegan los ${t.name}?`,a:divName(t),w:mix(uniq(others.map(divName)).filter(d=>d!==divName(t))).slice(0,3),x:`Sus rivales son ${others.filter(o=>divName(o)===divName(t)).map(o=>o.name).join(', ').replace(/, ([^,]*)$/,' y $1')}.`}));
+ add('rival:'+t.id,'equipos',3,()=>{const r=one(others.filter(o=>divName(o)===divName(t)));return{q:`¿Quién es rival de división de los ${t.name}?`,a:r.name,w:mix(others.filter(o=>divName(o)!==divName(t))).slice(0,3).map(o=>o.name),x:`Los dos juegan en la ${divName(t)}.`}});
+});
+uniq(T.filter(t=>t.state&&t.city!=='Nueva York').map(t=>t.city)).forEach(c=>{const t=T.find(o=>o.city===c);
+ add('estado:'+c,'ciudades',2,()=>({q:`¿En qué estado queda ${c}?`,a:t.state,w:mix(uniq(T.map(o=>o.state)).filter(s=>s&&s!==t.state)).slice(0,3),x:`Ahí juegan los ${T.filter(o=>o.city===c).map(o=>o.name).join(' y los ')}.`}))});
+for(let i=0;i<8;i++)add('suma:'+i,'reglas',2,()=>{
+ const E=[['un touchdown',6],['un gol de campo',3],['un safety',2],['un touchdown con punto extra',7],['un touchdown con conversión de 2',8]];
+ const[a,b]=mix(E),s=a[1]+b[1];
+ return{q:`Un equipo anota ${a[0]} y ${b[0]}. ¿Cuántos puntos suma?`,a:s+' puntos',w:mix([s-2,s-1,s+1,s+2,s+3]).slice(0,3).map(n=>n+' puntos'),x:`${a[1]} + ${b[1]} = ${s}.`}});
+for(let i=0;i<5;i++)add('down:'+i,'reglas',i<2?2:3,()=>{
+ const g=1+rnd(9),d=1+rnd(2),l=10-g;
+ return{q:`Es ${d}ª y 10. Tu equipo avanza ${g} ${g>1?'yardas':'yarda'}. ¿Qué jugada sigue?`,a:`${d+1}ª y ${l}`,w:['1ª y 10',`${d+1}ª y 10`,`${d+2}ª y ${l}`],x:`Gastó un intento y le faltan 10 − ${g} = ${l} para el primer down.`}});
+JUG.forEach(([id,n,l,x])=>{
+ const t=by[id],rest=JUG.filter(j=>j[0]!==id);
+ add('juega:'+n,'jugadores',l,()=>({q:`¿De qué equipo es quarterback ${n}?`,a:t.name,w:mix(T.filter(o=>o!==t)).slice(0,3).map(o=>o.name),x}));BANK.at(-1).own=id;
+ add('quien:'+n,'jugadores',l,()=>({q:`¿Quién es quarterback de los ${t.name}?`,a:n,w:mix(rest).slice(0,3).map(j=>j[1]),x}));BANK.at(-1).own=id;
+});
+Object.entries(PROPIAS).forEach(([id,l])=>l.forEach(([v,q,a,w,x],i)=>{add('propia:'+id+i,'jugadores',v,()=>({q,a,w,x}));BANK.at(-1).own=id;BANK.at(-1).tag='Los '+by[id].name}));
+const CAT={jugadores:'Quarterbacks famosos',reglas:'Reglas del juego',balon:'El balón',equipos:'Equipos y liga',ciudades:'Ciudades de Estados Unidos'};
+
+/* ---------- estado guardado en el iPad ---------- */
+const KEY='rumbo-sb-1';
+let S={team:'LAR',step:-1,foes:[],pts:0,w:0,l:0,rings:{},seen:{},miss:[],mute:false},G=null;
+try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+/* ---------- logos opcionales: logos/DET.png, logos/KC.png... ---------- */
+const logos={};
+T.forEach(t=>{const i=new Image();i.onload=()=>{logos[t.id]=1;clearTimeout(load.t);load.t=setTimeout(()=>{if(!G)(S.step<0?home:road)()},150)};i.src=`logos/${t.id}.png`});
+
+/* ---------- dibujos ---------- */
+const helmetG=(t,plain,flip)=>`<g ${flip?'transform="translate(120 0) scale(-1 1)"':''}>
+<path d="M76 62L112 64 107 89 80 85M78 75L110 77M94 63L92 87" fill="none" stroke="${lum(t.c2)>225?'#8b9094':t.c2}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M14 60C8 26 34 7 62 7c30 0 45 22 45 43l-3 7-25 2c-5 0-7 4-5 10l5 16c-9 8-39 8-49 0-10-5-15-14-16-25z" fill="${t.c1}" stroke="#17130f" stroke-width="3"/>
+<path d="M17 66c2 10 7 16 14 19 10 7 38 7 46 0l-3-9c-20 8-44 6-57-10z" fill="#000" opacity=".25"/>
+<path d="M22 40C28 21 44 13 62 13c17 0 29 8 35 20" fill="none" stroke="${t.c2}" stroke-width="7" stroke-linecap="round"/>
+<path d="M33 25c6-6 14-9 22-10" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7" fill="none"/>
+<circle cx="64" cy="70" r="4" fill="#17130f"/></g>
+${plain?'':logos[t.id]?`<image href="logos/${t.id}.png" x="${flip?48:22}" y="26" width="50" height="38"/>`:`<text x="${flip?72:48}" y="56" text-anchor="middle" font-family="Avenir Next Condensed,Bahnschrift,Arial Narrow,sans-serif" font-weight="800" font-size="24" fill="${on(t.c1)}">${t.id}</text>`}`;
+const helmet=(t,o={})=>`<svg viewBox="0 0 120 98" aria-hidden="true">${helmetG(t,o.plain,o.flip)}</svg>`;
+const ballG='<g transform="rotate(-25)"><path d="M-21 0C-12-15 12-15 21 0 12 15-12 15-21 0z" fill="#8a4a22" stroke="#17130f" stroke-width="2.5"/><path d="M-14 5C-4 11 8 10 17 2 9 14-8 14-14 5z" opacity=".25"/><path d="M-8-3H8M-5-6V0M0-6V0M5-6V0" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></g>';
+const player=(t,o={})=>`<svg viewBox="0 0 120 170" aria-hidden="true"><ellipse cx="60" cy="166" rx="46" ry="6" opacity=".3"/>
+<g ${o.flip?'transform="translate(120 0) scale(-1 1)"':''} stroke="#17130f" stroke-width="3" stroke-linejoin="round">
+<path d="M42 126l-6 34h22l4-30 6 30h22l-8-36z" fill="${t.c2}"/><path d="M34 156h24v10H34zM68 156h28v10H68z" fill="#17130f"/>
+<path d="M26 92c10-10 60-10 70 0l-8 38c-14 6-36 6-50 0z" fill="${t.c1}"/><path d="M28 91c-14 6-18 22-8 34l14-6-2-14z" fill="${t.c1}"/>
+<path d="M92 92c12 6 14 18 4 28l-18 4-2-11 13-7z" fill="${t.c1}"/></g>
+${o.ball?'<g transform="translate(88 116)">'+ballG+'</g>':''}
+${helmetG(t,o.plain,o.flip)}</svg>`;
+const post='<svg class="post" viewBox="0 0 60 160" preserveAspectRatio="none" aria-hidden="true"><path d="M8 4V92H52V4M30 92V158" fill="none" stroke="#ffd23c" stroke-width="7"/></svg>';
+const trophy='<svg class="big" viewBox="0 0 200 260" role="img" aria-label="Trofeo de campeón"><defs><linearGradient id="m"><stop stop-color="#fff"/><stop offset="1" stop-color="#8f9aa3"/></linearGradient></defs><path d="M82 112L48 244h104L118 112z" fill="url(#m)" stroke="#17130f" stroke-width="4"/><path d="M106 112l14 132h32L118 112z" opacity=".18"/><path d="M36 244h128v12H36z" fill="#17130f"/><g transform="translate(100 68) rotate(-28)"><path d="M-74 0C-42-50 42-50 74 0 42 50-42 50-74 0z" fill="url(#m)" stroke="#17130f" stroke-width="4"/><path d="M-26-10H26M-16-19V-1M0-19V-1M16-19V-1" stroke="#17130f" stroke-width="4" stroke-linecap="round"/></g></svg>';
+const yard=y=>8+y*.84;
+const field=(t,r,y)=>`<div class="field" style="--r1:${r.c1}"><div class="stand"></div><div class="wall"></div><div class="zone l"></div><div class="grass">${[...Array(11)].map((_,i)=>`<i style="left:${i*10}%"></i>${i&&i<10?`<b style="left:${i*10}%">${i>5?100-i*10:i*10}</b>`:''}`).join('')}</div><div class="zone r"></div>${post}
+<div class="run" id="foe" style="left:${yard(Math.min(y+17,96))}%">${player(r,{flip:1})}</div><div class="run" id="me" style="left:${yard(y)}%">${player(t,{ball:1})}</div></div>`;
+const paint=t=>{const s=document.documentElement.style;s.setProperty('--c1',t.c1);s.setProperty('--c2',t.c2);s.setProperty('--on',on(t.c1))};
+const show=h=>{app.innerHTML=h;scrollTo(0,0)};
+let netText='';const netBar=()=>`<p class="net pad" id="net" aria-live="polite">${netText}</p>`;
+const note=s=>{netText=s;const e=$('#net');if(e)e.textContent=s};
+const confetti=()=>{const t=by[S.team],d=document.createElement('div');d.className='conf';d.innerHTML=[...Array(60)].map(()=>`<i style="left:${rnd(100)}%;background:${one([t.c1,t.c2,'#fff','#ffb612'])};animation-delay:${rnd(9)/10}s"></i>`).join('');document.body.append(d);setTimeout(()=>d.remove(),4000)};
+
+/* ---------- sonido ---------- */
+let AC;
+const tone=seq=>{if(S.mute)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume();seq.forEach(([f,d],i)=>{const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+i*.13;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d)})}catch(e){}};
+const FX={ok:[[523,.2],[784,.3]],no:[[220,.3],[165,.4]],td:[[523,.2],[659,.2],[784,.2],[1047,.6]]};
+
+/* ---------- inicio ---------- */
+function home(){
+ G=null;const t=by[S.team];paint(t);const r=T.find(o=>divName(o)===divName(t)&&o!==t);
+ const conf=c=>`<section><h2>${c}</h2>${['Este','Norte','Sur','Oeste'].map(d=>`<div class="div"><span>${d}</span>${T.filter(o=>o.conf===c&&o.div===d).map(o=>`<button class="tm" id="t-${o.id}" data-team="${o.id}" aria-pressed="${o===t}">${helmet(o)}${o.name}</button>`).join('')}</div>`).join('')}</section>`;
+ const y=scrollY;
+ show(`<header class="top"><div><h1>Rumbo al Super Bowl</h1><p>Responde, avanza yardas y lleva a tu equipo hasta el título.</p></div></header>
+ <div class="hero">${field(t,r,38)}</div>
+ <div class="pick pad"><div><h2>${t.name}</h2><p>${t.city}${t.state&&t.state!==t.city?', '+t.state:''}. ${t.fact}</p></div><button class="go" id="start">Jugar con los ${t.name}</button></div>
+ <div class="confs pad">${conf('AFC')}${conf('NFC')}</div>${netBar()}`);
+ $('.top').classList.add('pad');scrollTo(0,y);
+ app.querySelectorAll('[data-team]').forEach(b=>b.onclick=()=>{S.team=b.dataset.team;save();home();$('#t-'+S.team).focus({preventScroll:true})});
+ $('#start').onclick=()=>{newSeason();scrollTo(0,0);road()};
+}
+function newSeason(){
+ const t=by[S.team],c=T.filter(o=>o.conf===t.conf&&o.div!==t.div);
+ S.foes=[...mix(T.filter(o=>o!==t&&divName(o)===divName(t))),...mix(c).slice(0,2),one(T.filter(o=>o.conf!==t.conf))].map(o=>o.id);
+ S.step=0;S.pts=0;S.w=0;S.l=0;save();
+}
+const stage=i=>{const t=by[S.team];return i<3?`División ${divName(t)}, partido ${i+1} de 3`:i===3?`Playoffs de la ${t.conf}`:i===4?`Final de la ${t.conf}`:'Super Bowl'};
+
+/* ---------- camino de la temporada ---------- */
+function road(){
+ G=null;const t=by[S.team];paint(t);const rings=S.rings[t.id]||0;
+ show(`<header class="top pad"><div><h1>${t.name}</h1><p>${S.pts} puntos. Ganados: ${S.w}. Perdidos: ${S.l}.${rings?` Super Bowls ganados: ${rings}.`:''}</p></div>${helmet(t)}</header>
+ <ol class="path pad">${S.foes.map((f,i)=>`<li class="${i>S.step?'wait':''}">${helmet(by[f],{flip:1})}<div><em>${by[f].name}</em><br>${stage(i)}</div><strong>${i<S.step?'Ganado':i===S.step?'Ahora':''}</strong></li>`).join('')}</ol>
+ <div class="foot pad"><button class="go" id="play">Jugar contra los ${by[S.foes[S.step]].name}</button><button class="plain" id="other">Cambiar de equipo</button></div>${netBar()}`);
+ $('#play').onclick=kickoff;
+ let sure=false;
+ $('#other').onclick=e=>{if(!sure&&(S.step||S.l)){sure=true;e.target.textContent='Se borra esta temporada. Toca otra vez para cambiar';return}S.step=-1;save();home()};
+}
+
+/* ---------- partido ---------- */
+const MIN=[1,1,1,1,1,2],MAX=[1,2,2,3,3,3],PLAYS=8;
+function kickoff(){
+ G={foe:S.foes[S.step],me:0,op:0,yd:25,play:0,mode:'play',used:[],bag:mix(['reglas','reglas','reglas','jugadores','ciudades','ciudades','equipos','balon']),q:null};
+ next();
+}
+function draw(cat,min,max){
+ const free=BANK.filter(b=>!G.used.includes(b.id));
+ const level=b=>b.lvl>=min&&b.lvl<=max;
+ // a veces vuelve una pregunta que falló antes, para que la aprenda
+ let pool=Math.random()<.35?free.filter(b=>S.miss.includes(b.id)&&(!cat||b.cat===cat)):[];
+ if(!pool.length){pool=free.filter(b=>level(b)&&(!cat||b.cat===cat));if(!pool.length)pool=free.filter(level);if(!pool.length)pool=free;
+  // la mitad de las veces pregunta algo nuevo de su propio equipo
+  const own=pool.filter(b=>(b.own===S.team||b.id.endsWith(':'+S.team))&&!S.seen[b.id]);
+  if(own.length&&Math.random()<.5)pool=own;}
+ // primero las menos vistas
+ for(const b of mix(pool).sort((a,z)=>(S.seen[a.id]||0)-(S.seen[z.id]||0))){const m=b.make();if(m){G.used.push(b.id);return{...m,id:b.id,cat:b.cat,tag:b.tag,opts:mix([m.a,...m.w])}}}
+ return draw(null,1,3);
+}
+function next(){
+ if(G.mode==='play'&&G.play>=PLAYS){
+  if(G.yd>=75){G.me+=3;G.yd=25;return card('¡Gol de campo!','Se acababa el tiempo y estabas cerca de los postes: sumas 3 puntos.',[['Seguir',next]])}
+  if(G.me!==G.op)return finish();
+  G.mode='ot';return card('¡Empate! Tiempo extra','La próxima pregunta decide el partido.',[['Jugar',next]]);
+ }
+ const cat=G.mode==='play'?G.bag[G.play]:null,hard=G.mode==='two';
+ G.q=draw(cat,hard?2:G.mode==='one'?1:MIN[S.step],hard?3:G.mode==='one'?1:MAX[S.step]);
+ screen(quiz());
+ app.querySelectorAll('.opt').forEach((b,i)=>b.onclick=()=>answer(i));
+}
+function screen(body){
+ const t=by[S.team],r=by[G.foe];
+ const when=G.mode==='ot'?'Tiempo extra':G.mode==='one'?'Punto extra':G.mode==='two'?'Conversión de 2':`Cuarto ${Math.min(4,Math.floor(G.play/2)+1)}<br>Jugada ${Math.min(PLAYS,G.play+1)} de ${PLAYS}`;
+ show(`<div class="board pad"><div class="side">${helmet(t)}<span>${t.name}</span><strong id="sme">${G.me}</strong></div><div class="clock">${when}</div><div class="side op">${helmet(r,{flip:1})}<span>${r.name}</span><strong id="sop">${G.op}</strong></div>
+ <button class="snd" id="snd"></button></div>${field(t,r,G.yd)}<div class="quiz pad" id="quiz">${body}</div>`);
+ const icon=()=>{$('#snd').setAttribute('aria-label',S.mute?'Activar sonido':'Silenciar');$('#snd').innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/>${S.mute?'<path d="M17 9l5 6M22 9l-5 6"/>':'<path d="M16.5 9a4 4 0 010 6M19 6a8 8 0 010 12"/>'}</svg>`};
+ icon();$('#snd').onclick=()=>{S.mute=!S.mute;save();icon()};
+}
+const quiz=()=>{const q=G.q;return`<p class="tag">${q.tag||CAT[q.cat]}</p><div class="ask">${q.pic?player(by[q.pic],{plain:1}).replace('<svg','<svg style="width:76px"'):q.logo?`<img src="logos/${q.logo}.png" alt="Logo de un equipo">`:''}<h2>${q.q}</h2></div>
+ <div class="opts">${q.opts.map((o,i)=>`<button class="opt" id="o${i}"><b>${'ABCD'[i]}</b><span>${o}</span></button>`).join('')}</div><div class="say" id="say" aria-live="polite"></div>`};
+function card(h,p,btns){
+ screen(`<h2>${h}</h2><p style="margin:10px 0 20px">${p}</p><div class="foot" style="padding:0">${btns.map((b,i)=>`<button class="go" id="c${i}">${b[0]}</button>`).join('')}</div>`);
+ btns.forEach((b,i)=>$('#c'+i).onclick=b[1]);
+}
+function answer(i){
+ const q=G.q,ok=q.opts[i]===q.a;let head,go=next,label='Siguiente';
+ app.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;b.classList.add(q.opts[j]===q.a?'ok':j===i?'no':'dim')});
+ S.seen[q.id]=(S.seen[q.id]||0)+1;
+ S.miss=S.miss.filter(m=>m!==q.id);if(!ok)S.miss.push(q.id);
+ if(G.mode==='play'){
+  G.play++;
+  if(ok){G.yd+=25;head='¡Correcto! Avanzas 25 yardas';
+   if(G.yd>=100){G.yd=100;G.me+=6;head='¡TOUCHDOWN! Sumas 6 puntos';go=extra}}
+  else{G.op+=3;head=`Casi. Los ${by[G.foe].name} suman 3`}
+ }else if(G.mode==='ot'){if(ok){G.me+=3;head='¡Correcto! Gol de campo y ganas'}else{G.op+=3;head='Casi. El rival anota y gana'}go=finish}
+ else{const n=G.mode==='two'?2:1;if(ok){G.me+=n;head=n===2?'¡Conversión lograda! Sumas 2':'¡Punto extra! Sumas 1'}else head='Casi. Esta vez no hay puntos extra';G.mode='play';G.yd=25}
+ save();
+ if(go===extra){tone(FX.td);confetti()}else tone(ok?FX.ok:FX.no);
+ $('#sme').textContent=G.me;$('#sop').textContent=G.op;
+ if(G.yd>25||!ok){$('#me').style.left=yard(G.yd>=100?104:G.yd)+'%';$('#foe').style.left=yard(Math.min(G.yd+17,96))+'%'}
+ if(ok)$('#me').classList.add('hop');
+ $('#say').innerHTML=`<div><h3>${head}</h3><p>${ok?'':`La respuesta es: <strong>${q.a}</strong>. `}${q.x}</p></div><button class="go" id="nx">${label}</button>`;
+ $('#nx').onclick=go;$('#nx').scrollIntoView({block:'nearest'});
+}
+function extra(){
+ const choose=m=>()=>{G.mode=m;next()};
+ card('¿Patear por 1 o jugar por 2?','Después de un touchdown tú decides. Patear trae una pregunta fácil. La conversión de 2 puntos trae una más difícil.',[['Patear por 1 punto',choose('one')],['Ir por 2 puntos',choose('two')]]);
+}
+function finish(){
+ const t=by[S.team],r=by[G.foe],win=G.me>G.op,at=S.step,me=G.me,op=G.op;S.pts+=me;
+ let h,p,b='Seguir',big=player(t,{ball:1}).replace('<svg','<svg class="big" style="width:min(34vw,200px)"');
+ if(win){S.w++;S.step++;h='¡Ganaste!';p=`Le ganaste a los ${r.name}.`;
+  if(at===2){h=`¡Campeones de la ${divName(t)}!`;p='Ganaste tu división. Ahora empiezan los playoffs.'}
+  if(at===4){h=`¡Campeones de la ${t.conf}!`;p=`Ganaste tu conferencia. ¡Te espera el Super Bowl contra los ${by[S.foes[5]].name}!`}
+  if(at===5){h='¡Ganaste el Super Bowl!';p=`Los ${t.name} son campeones con ${S.pts} puntos en la temporada.`;b='Jugar otra temporada';big=trophy;S.rings[t.id]=(S.rings[t.id]||0)+1}
+ }else{S.l++;h='Esta vez no se pudo';p=`Los ${r.name} ganaron, pero tienes revancha con preguntas nuevas.`;b='Ir por la revancha'}
+ const champ=win&&at===5;if(champ)S.step=-1;
+ save();G=null;
+ show(`<div class="end pad">${big}<h1>${h}</h1><div class="score">${me} – ${op}</div><p>${p}</p><button class="go" id="on">${b}</button></div>`);
+ if(win){confetti();tone(FX.td)}
+ $('#on').onclick=()=>champ?home():road();
+}
+
+if(S.step>=0&&S.foes.length===6)road();else home();
+window.__juego={BANK,T,state:()=>({S,G})};
+/* ---------- sin internet: guarda el juego y avisa cuando está listo ---------- */
+if('serviceWorker'in navigator&&/^(https:|http:\/\/localhost)/.test(location.origin+'/'))try{
+ const app=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+ const apple=/iPad|iPhone/.test(navigator.userAgent)||(/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+ const how=app?'':apple?' Para instalarlo: en Safari toca Compartir y «Agregar a inicio». Después abre el ícono una vez con internet.':' Para instalarlo en Android: en Chrome abre el menú ⋮ y toca «Instalar» o «Agregar a pantalla principal». Después abre el ícono una vez con internet.';
+ navigator.serviceWorker.register('sw.js').then(()=>{note('Guardando el juego para usarlo sin internet…');return navigator.serviceWorker.ready}).then(async()=>{
+  note(await caches.match('index.html')?'Listo: el juego ya funciona sin internet.'+how:'')}).catch(()=>note(''));
+}catch(e){}
+}
+</script>
+</body>
+</html>
