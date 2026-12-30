@@ -1,5 +1,5 @@
 // Guarda el juego en el iPad para que abra sin internet.
-const CACHE = 'rumbo-sb-v5';
+const CACHE = 'rumbo-sb-v6';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 const TEAMS = 'BUF MIA NE NYJ BAL CIN CLE PIT HOU IND JAX TEN DEN KC LV LAC DAL NYG PHI WAS CHI DET GB MIN ATL CAR NO TB ARI LAR SF SEA'.split(' ');
 
@@ -8,7 +8,7 @@ self.addEventListener('install', e => {
     const c = await caches.open(CACHE);
     await c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })));
     // Los logos son opcionales: los que falten se ignoran.
-    await Promise.allSettled(TEAMS.map(t => c.add(`logos/${t}.png`)));
+    await Promise.all(TEAMS.map(t => c.add(`logos/${t}.png`).catch(() => {})));
     await self.skipWaiting();
   })());
 });

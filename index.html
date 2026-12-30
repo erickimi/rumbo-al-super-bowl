@@ -20,7 +20,7 @@
 html{height:100%;-webkit-text-size-adjust:100%}
 body{margin:0;min-height:100%;color-scheme:light;background:#fff;color:var(--ink);font:18px/1.45 "Avenir Next","Segoe UI",system-ui,sans-serif;overflow-x:clip;-webkit-user-select:none;user-select:none;touch-action:manipulation}
 h1,h2,h3{font-family:var(--head);font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
-h1{font-size:clamp(34px,5.4vw,52px)}h2{font-size:clamp(26px,3.6vw,38px)}h3{font-size:20px}
+h1{font-size:34px;font-size:clamp(34px,5.4vw,52px)}h2{font-size:26px;font-size:clamp(26px,3.6vw,38px)}h3{font-size:20px}
 p{margin:0}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;min-height:44px}
 button:focus-visible{outline:4px solid #ffb612;outline-offset:2px}
 svg{display:block}
@@ -30,8 +30,8 @@ svg{display:block}
 .plain{text-decoration:underline;text-underline-offset:4px;padding:0 10px}
 
 /* estadio */
-.field{position:relative;overflow:hidden;background:var(--turf);height:clamp(210px,34vh,330px)}
-.stand{position:absolute;inset:0 0 58% 0;background-color:#2b2622;
+.field{position:relative;overflow:hidden;background:var(--turf);height:260px;height:clamp(210px,34vh,330px)}
+.stand{position:absolute;top:0;right:0;bottom:58%;left:0;background-color:#2b2622;
 background-image:radial-gradient(circle at 9px 12px,var(--c1) 6px,transparent 6.5px),radial-gradient(circle at 29px 12px,#e9d3b8 6px,transparent 6.5px),radial-gradient(circle at 19px 28px,var(--c2) 6px,transparent 6.5px),radial-gradient(circle at 37px 28px,#8d5b3c 6px,transparent 6.5px);background-size:44px 36px}
 .wall{position:absolute;left:0;right:0;top:42%;height:9%;background:var(--c1);border-top:4px solid #fff}
 .grass{position:absolute;left:8%;right:8%;top:51%;bottom:0;background:repeating-linear-gradient(90deg,var(--turf) 0 10%,var(--turf2) 10% 20%)}
@@ -41,11 +41,11 @@ background-image:radial-gradient(circle at 9px 12px,var(--c1) 6px,transparent 6.
 .zone.l{left:0;background:var(--c1)}.zone.r{right:0;background:var(--r1,#444)}
 .post{position:absolute;right:1.2%;top:8%;height:58%;width:6%}
 .run{position:absolute;bottom:13%;height:min(62%,20vw);aspect-ratio:12/17;transform:translateX(-50%);transition:left .9s cubic-bezier(.3,.7,.3,1)}
-.run svg{width:100%;height:100%;overflow:visible}
+.run svg{width:auto;height:100%;overflow:visible}
 .run.hop{animation:hop .3s 3}@keyframes hop{50%{margin-bottom:12px}}
 
 /* inicio */
-.hero{position:relative}.hero .field{height:clamp(250px,40vh,400px)}
+.hero{position:relative}.hero .field{height:320px;height:clamp(250px,40vh,400px)}
 .pick{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;background:var(--c1);color:var(--on);padding-top:18px;padding-bottom:18px}
 .pick .go{background:#fff;color:var(--ink)}
 .confs{display:grid;grid-template-columns:1fr 1fr;gap:28px;padding-top:24px;padding-bottom:40px}
@@ -58,9 +58,9 @@ background-image:radial-gradient(circle at 9px 12px,var(--c1) 6px,transparent 6.
 
 /* partido */
 .board{display:grid;grid-template-columns:1fr auto 1fr auto;gap:14px;align-items:center;background:var(--ink);color:#fff;padding-top:max(8px,env(safe-area-inset-top,0px));padding-bottom:8px}
-.side{display:flex;align-items:center;gap:12px;font:800 clamp(17px,2.6vw,26px)/1 var(--head)}
+.side{display:flex;align-items:center;gap:12px;font:800 17px/1 var(--head);font:800 clamp(17px,2.6vw,26px)/1 var(--head)}
 .side svg{width:54px;flex:none}.side.op{flex-direction:row-reverse}
-.side strong{font-size:clamp(36px,6vw,54px);font-variant-numeric:tabular-nums;margin-left:auto}.side.op strong{margin:0 auto 0 0}
+.side strong{font-size:36px;font-size:clamp(36px,6vw,54px);font-variant-numeric:tabular-nums;margin-left:auto}.side.op strong{margin:0 auto 0 0}
 .clock{text-align:center;font:700 17px/1.2 var(--head)}
 .snd{width:44px;padding:9px}
 .quiz{max-width:1100px;margin:0 auto;padding-top:18px;padding-bottom:max(20px,env(safe-area-inset-bottom,0px))}
@@ -89,8 +89,8 @@ background-image:radial-gradient(circle at 9px 12px,var(--c1) 6px,transparent 6.
 .foot{display:flex;flex-wrap:wrap;gap:14px;align-items:center;padding-top:22px;padding-bottom:36px}
 .end{min-height:100vh;min-height:100dvh;background:var(--c1);color:var(--on);display:grid;place-content:center;justify-items:center;text-align:center;gap:20px;padding-top:40px;padding-bottom:40px}
 .end svg.big{width:min(46vw,300px)}.end .go{background:#fff;color:var(--ink)}
-.end .score{font:800 clamp(52px,10vw,92px)/1 var(--head)}
-.conf{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:9}
+.end .score{font:800 52px/1 var(--head);font:800 clamp(52px,10vw,92px)/1 var(--head)}
+.conf{position:fixed;top:0;right:0;bottom:0;left:0;overflow:hidden;pointer-events:none;z-index:9}
 .conf i{position:absolute;top:-20px;width:11px;height:18px;animation:fall 2.8s linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 @media(max-width:760px){.confs{grid-template-columns:1fr}}
@@ -100,11 +100,16 @@ background-image:radial-gradient(circle at 9px 12px,var(--c1) 6px,transparent 6.
 </style>
 </head>
 <body>
-<main id="app"></main>
+<main id="app"><p style="padding:24px">Cargando el juego…</p></main>
+<script>
+// Si algo falla al arrancar, lo muestra en vez de dejar la pantalla en blanco.
+window.onerror=function(m,f,l){var a=document.getElementById('app');if(a&&!window.__juego){a.innerHTML='<p style="padding:24px;font-size:18px"></p>';a.firstChild.textContent='El juego no pudo abrir en este aparato. Manda una captura de esto: '+m+' (línea '+l+') '+navigator.userAgent}};
+</script>
 <script>
 {
 /* ---------- EQUIPOS ----------
 código, nombre, ciudad, estado, conferencia, división, color 1, color 2, familia de color, colores, qué significa, dato */
+const fromPairs=l=>l.reduce((o,p)=>{o[p[0]]=p[1];return o},{});
 const T=[
 ['BUF','Bills','Buffalo','Nueva York','AFC','Este','#00338d','#c60c30','B','azul y rojo','','Su nombre recuerda a Buffalo Bill, un famoso personaje del Viejo Oeste.'],
 ['MIA','Dolphins','Miami','Florida','AFC','Este','#008e97','#fc4c02','T','aguamarina y naranja','Delfines','Su estadio está en Miami Gardens, muy cerca de Miami.'],
@@ -138,8 +143,8 @@ const T=[
 ['LAR','Rams','Los Ángeles','California','NFC','Oeste','#003594','#ffa300','B','azul y amarillo','Carneros','Sus cascos tienen cuernos de carnero.'],
 ['SF','49ers','San Francisco','California','NFC','Oeste','#aa0000','#d3bc8d','R','rojo y dorado','Buscadores de oro','El nombre recuerda a quienes llegaron en 1849 a buscar oro.'],
 ['SEA','Seahawks','Seattle','Washington','NFC','Oeste','#002244','#69be28','B','azul marino y verde','Halcones marinos','¡Ojo! Seattle está en el estado de Washington, lejos de la capital.'],
-].map(a=>Object.fromEntries('id,name,city,state,conf,div,c1,c2,fam,cols,mean,fact'.split(',').map((k,i)=>[k,a[i]])));
-const by=Object.fromEntries(T.map(t=>[t.id,t]));
+].map(a=>fromPairs('id,name,city,state,conf,div,c1,c2,fam,cols,mean,fact'.split(',').map((k,i)=>[k,a[i]])));
+const by=fromPairs(T.map(t=>[t.id,t]));
 
 /* ---------- PREGUNTAS ESCRITAS A MANO ----------
 nivel (1 fácil, 3 difícil), pregunta, respuesta correcta, tres incorrectas, explicación.
@@ -265,10 +270,10 @@ for(let i=0;i<5;i++)add('down:'+i,'reglas',i<2?2:3,()=>{
  return{q:`Es ${d}ª y 10. Tu equipo avanza ${g} ${g>1?'yardas':'yarda'}. ¿Qué jugada sigue?`,a:`${d+1}ª y ${l}`,w:['1ª y 10',`${d+1}ª y 10`,`${d+2}ª y ${l}`],x:`Gastó un intento y le faltan 10 − ${g} = ${l} para el primer down.`}});
 JUG.forEach(([id,n,l,x])=>{
  const t=by[id],rest=JUG.filter(j=>j[0]!==id);
- add('juega:'+n,'jugadores',l,()=>({q:`¿De qué equipo es quarterback ${n}?`,a:t.name,w:mix(T.filter(o=>o!==t)).slice(0,3).map(o=>o.name),x}));BANK.at(-1).own=id;
- add('quien:'+n,'jugadores',l,()=>({q:`¿Quién es quarterback de los ${t.name}?`,a:n,w:mix(rest).slice(0,3).map(j=>j[1]),x}));BANK.at(-1).own=id;
+ add('juega:'+n,'jugadores',l,()=>({q:`¿De qué equipo es quarterback ${n}?`,a:t.name,w:mix(T.filter(o=>o!==t)).slice(0,3).map(o=>o.name),x}));BANK[BANK.length-1].own=id;
+ add('quien:'+n,'jugadores',l,()=>({q:`¿Quién es quarterback de los ${t.name}?`,a:n,w:mix(rest).slice(0,3).map(j=>j[1]),x}));BANK[BANK.length-1].own=id;
 });
-Object.entries(PROPIAS).forEach(([id,l])=>l.forEach(([v,q,a,w,x],i)=>{add('propia:'+id+i,'jugadores',v,()=>({q,a,w,x}));BANK.at(-1).own=id;BANK.at(-1).tag='Los '+by[id].name}));
+Object.entries(PROPIAS).forEach(([id,l])=>l.forEach(([v,q,a,w,x],i)=>{add('propia:'+id+i,'jugadores',v,()=>({q,a,w,x}));BANK[BANK.length-1].own=id;BANK[BANK.length-1].tag='Los '+by[id].name}));
 const CAT={jugadores:'Quarterbacks famosos',reglas:'Reglas del juego',balon:'El balón',equipos:'Equipos y liga',ciudades:'Ciudades de Estados Unidos'};
 
 /* ---------- estado guardado en el iPad ---------- */
